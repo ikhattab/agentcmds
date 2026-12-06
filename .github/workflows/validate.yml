@@ -19,4 +19,4 @@ jobs:
       - name: Check commands against CONTRIBUTING.md
         run: node scripts/validate.mjs
       - name: Check the Claude Code plugin marketplace
-        run: npx --yes @anthropic-ai/claude-code plugin validate . --strict
+        run: npx --yes @anthropic-ai/claude-code@2.1.337 plugin validate . --strict

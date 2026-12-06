@@ -2,8 +2,9 @@
 // Checks every command against the rules in CONTRIBUTING.md. No dependencies: run with `node scripts/validate.mjs`.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SKILLS = join(ROOT, "skills");
 const MAX_BYTES = 6 * 1024;
 const CATEGORIES = ["git", "quality", "refactor", "upkeep"];
