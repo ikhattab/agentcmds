@@ -22,6 +22,16 @@ npx skills add ikhattab/agentcmds --skill commit -a claude-code
 
 Add `-g` to install for your user instead of the current project. `npx skills update` pulls new versions later, and `npx skills remove <name>` uninstalls one.
 
+### As a Claude Code plugin
+
+In Claude Code you can also install all 22 commands as one plugin:
+
+```
+/plugin install agentcmds --marketplace ikhattab/agentcmds
+```
+
+Plugin commands are namespaced: run `/agentcmds:commit` instead of `/commit`. Use the skills CLI above if you want the short names.
+
 ## Run
 
 Type the command in your agent's chat, like `/commit`. Add arguments after it: `/favicon assets/logo.svg`.

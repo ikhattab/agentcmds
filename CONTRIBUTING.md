@@ -7,7 +7,8 @@ Thanks for helping. Every command lives in `skills/<name>/SKILL.md` and ships ex
 1. Create `skills/<name>/SKILL.md` using the structure below. `name` must match the folder name.
 2. Copy `agents/openai.yaml` from another command into the new folder. It stops Codex from running the command on its own.
 3. Add a row to the command table in `README.md`, under its category.
-4. Try it in at least one agent: `npx skills add ./ --skill <name> -a claude-code` from a clone installs your local copy.
+4. Run `node scripts/validate.mjs`. CI runs the same check on every pull request, plus `claude plugin validate`.
+5. Try it in at least one agent: `npx skills add ./ --skill <name> -a claude-code` from a clone installs your local copy.
 
 ## Scope
 

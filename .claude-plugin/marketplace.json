@@ -1,0 +1,21 @@
+{
+  "name": "agentcmds",
+  "description": "Tested slash commands for frontend JS/TS work, each with a declared safety tier.",
+  "owner": { "name": "Ihab Khattab", "url": "https://github.com/ikhattab" },
+  "plugins": [
+    {
+      "name": "agentcmds",
+      "source": "./",
+      "description": "22 slash commands for frontend JS/TS projects: commit messages, branch reviews, failing tests, lint, a11y, and more. Each detects your tooling, says what it may touch, and asks before anything risky.",
+      "category": "development",
+      "tags": [
+        "git",
+        "code-review",
+        "testing",
+        "javascript",
+        "typescript",
+        "frontend"
+      ]
+    }
+  ]
+}
