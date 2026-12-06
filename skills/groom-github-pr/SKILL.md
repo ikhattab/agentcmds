@@ -1,6 +1,6 @@
 ---
 name: groom-github-pr
-description: "Rebase, squash commits, and refresh a GitHub PR title and description to match the latest diff."
+description: "Rebase a GitHub PR onto its latest base and refresh its title and description to match the diff. Squashes only if you ask."
 disable-model-invocation: true
 metadata:
   title: "Groom GitHub PR"
@@ -10,9 +10,9 @@ metadata:
 
 # Groom GitHub PR
 
-Groom the current **GitHub** pull request: rebase onto the latest base branch, squash messy commit history, and update the PR title and description to reflect the full diff. Only need a fresh description, without touching history? Use `/pr-description`.
+Bring the current **GitHub** pull request up to date: rebase onto the latest base branch and rewrite the title and description to match the full diff. Commits stay as they are unless you ask for a squash (e.g. `/groom-github-pr squash`); most repos squash on merge anyway. Only need a fresh description, without touching history? Use `/pr-description`.
 
-GitHub-hosted repos only. Uses the GitHub CLI (`gh`) when available; without it, git history is still groomed but the PR description must be updated manually on github.com.
+GitHub-hosted repos only. Uses the GitHub CLI (`gh`) when available; without it, the branch is still rebased but the PR description must be updated manually on github.com.
 
 ## Steps
 
@@ -24,6 +24,7 @@ GitHub-hosted repos only. Uses the GitHub CLI (`gh`) when available; without it,
    - If the working tree is dirty, **ask** whether to stash, commit, or abort — do not stash or commit on the user's behalf.
    - **With `gh`:** require an open PR for the current branch (`gh pr view`); stop with a clear message if none exists.
    - **Without `gh`:** infer the base branch from upstream tracking (`@{u}`), `git symbolic-ref refs/remotes/origin/HEAD`, or `git remote show origin`. Ask the user to confirm the branch has an open PR before rewriting history.
+   - Squash only if the user asked for it in the invocation (`$ARGUMENTS` contains "squash", or they said so in the thread). If `$ARGUMENTS` is empty or still reads `$ARGUMENTS`, don't squash.
 
 2. **Gather state (run in parallel)**
    - `git status`, `git branch -vv`, `git fetch origin`
@@ -32,11 +33,11 @@ GitHub-hosted repos only. Uses the GitHub CLI (`gh`) when available; without it,
    - **With `gh`:** `gh pr view --json number,title,body,baseRefName,headRefName,url`
    - **Without `gh`:** note in the plan that PR metadata could not be read; draft from commit messages and the full diff.
 
-3. **Propose a grooming plan** — present:
-   - Current commit count and suggested outcome: 1 commit by default, or N logical commits only when concerns are clearly independent (e.g. unrelated refactor vs feature).
-   - Proposed commit message(s): Conventional Commits, imperative mood, subject max 50 characters. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`; mark breaking changes with `!` and a `BREAKING CHANGE:` footer.
-   - Proposed PR title (max ~72 characters) and body with `## Summary`, `## Why`, `## Test plan` (concrete checkboxes), and `## Screenshots` for UI changes. Draft from the full diff, not individual commit messages.
-   - Explicit warning that the next step rewrites history and requires `git push --force-with-lease`.
+3. **Propose a plan** — present:
+   - How far behind the base the branch is. If it's already up to date, say the rebase will be skipped.
+   - Proposed PR title (max ~72 characters) and body with `## Summary`, `## Why`, `## Test plan` (concrete checkboxes), and `## Screenshots` for UI changes. Draft from the full diff, not individual commit messages. Keep useful content from the existing body (linked issues, screenshots, reviewer notes).
+   - **Only if squashing:** current commit count, the outcome (1 commit by default, or N logical commits when concerns are clearly independent), and the proposed message(s) — Conventional Commits, imperative mood, subject max 50 characters, `!` and a `BREAKING CHANGE:` footer for breaking changes.
+   - Explicit warning that the rebase rewrites history and requires `git push --force-with-lease`.
 
    **Stop and wait for explicit user approval before proceeding.**
 
@@ -52,8 +53,8 @@ GitHub-hosted repos only. Uses the GitHub CLI (`gh`) when available; without it,
    - Anything where the sides disagree on behavior: **stop**, show both sides and a proposed resolution, and wait for the user to choose.
    - If the rebase is messy or ambiguous, run `git rebase --abort` and report rather than guessing.
 
-5. **Squash per approved plan**
-   - Single commit (default):
+5. **Squash (only if requested and approved)**
+   - Single commit:
      ```bash
      git reset --soft origin/<baseRefName>
      git commit -m "$(cat <<'EOF'
@@ -69,6 +70,7 @@ GitHub-hosted repos only. Uses the GitHub CLI (`gh`) when available; without it,
    ```bash
    git push --force-with-lease origin HEAD
    ```
+   - Skip the push if neither the rebase nor a squash changed history.
    - **With `gh`:** `gh pr edit <number> --title "..." --body "$(cat <<'EOF' ... EOF)"`
    - **Without `gh`:** print the title and body in copy-pasteable form with the repo URL from `git remote get-url origin`, and suggest installing the CLI (`brew install gh` or https://cli.github.com).
 
@@ -83,7 +85,7 @@ GitHub-hosted repos only. Uses the GitHub CLI (`gh`) when available; without it,
 ## Output
 
 - Backup ref name (restore with `git reset --hard <ref>` if needed).
-- Before/after commit count.
+- Commits rebased, and the before/after commit count if squashed.
 - PR URL (or repo URL + note to update manually without `gh`).
 - What changed in the title and body.
 - Conflicts resolved during rebase, and how.

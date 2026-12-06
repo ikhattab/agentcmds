@@ -14,6 +14,8 @@ Fast path for personal projects: commit and push on whatever branch you're on â€
 
 ## Context
 
+If a line below still shows a raw `!` command instead of its output, run those commands yourself first.
+
 - Current git status: !`git status`
 - Current git diff (staged and unstaged changes): !`git diff HEAD`
 - Current branch: !`git branch --show-current`
@@ -42,7 +44,7 @@ Fast path for personal projects: commit and push on whatever branch you're on â€
    - `git push origin HEAD` (add `-u` if no upstream is set).
    - If push is rejected due to remote updates, report the error â€” do not force-push unless the user explicitly approves in the same thread.
 
-**Single-message constraint:** Do all of the above in one agent turn. Use tool calls only â€” no extra prose before or after.
+**Single-turn constraint:** Do all of the above in one agent turn, with no prose before or between tool calls. End with the Output below.
 
 ## Safety
 

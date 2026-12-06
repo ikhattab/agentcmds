@@ -1,6 +1,6 @@
 # agentcmds
 
-Slash commands for AI coding agents, packaged as skills. 22 tested prompts for the frontend JavaScript/TypeScript jobs you repeat every day: `/commit`, `/review-branch`, `/fix-tests`, `/a11y`.
+Slash commands for AI coding agents, packaged as skills. 19 tested prompts for the frontend JavaScript/TypeScript jobs you repeat every day: `/commit`, `/review-branch`, `/fix-tests`, `/a11y`.
 
 Each command detects your tooling, says what it may touch, and asks before anything risky. They only run when you type them: every skill sets `disable-model-invocation: true`, so your agent won't pick one up on its own.
 
@@ -24,7 +24,7 @@ Add `-g` to install for your user instead of the current project. `npx skills up
 
 ### As a Claude Code plugin
 
-In Claude Code you can also install all 22 commands as one plugin:
+In Claude Code you can also install all 19 commands as one plugin:
 
 ```
 /plugin install agentcmds --marketplace ikhattab/agentcmds
@@ -34,7 +34,7 @@ Plugin commands are namespaced: run `/agentcmds:commit` instead of `/commit`. Us
 
 ## Run
 
-Type the command in your agent's chat, like `/commit`. Add arguments after it: `/favicon assets/logo.svg`.
+Type the command in your agent's chat, like `/commit`. Add arguments after it: `/fix-tests src/cart`.
 
 | Agent          | How to run          | Notes                                                                                                                                        |
 | -------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -49,16 +49,15 @@ Type the command in your agent's chat, like `/commit`. Add arguments after it: `
 
 ### Git & PRs
 
-| Command                | What it does                                                                               | Safety    |
-| ---------------------- | ------------------------------------------------------------------------------------------ | --------- |
-| `/commit`              | Write a Conventional Commit message from the current diff. Text only — you commit.         | read-only |
-| `/commit-push-pr`      | Commit changes, push a feature branch, and open a GitHub pull request.                     | git       |
-| `/create-pr`           | Push the current feature branch and open a GitHub pull request from existing commits.      | git       |
-| `/fix-merge-conflicts` | Resolve merge, rebase, or cherry-pick conflicts. Proposes each resolution before applying. | git       |
-| `/groom-github-pr`     | Rebase, squash commits, and refresh a PR title and description to match the latest diff.   | git       |
-| `/pr-description`      | Generate or refresh a PR title and description from the branch diff.                       | read-only |
-| `/ship-it`             | Fast path for personal projects — commit and push straight to the current branch, no PR.   | git       |
-| `/write-changelog`     | Draft release notes or a CHANGELOG entry from commits since the last tag.                  | read-only |
+| Command                | What it does                                                                                 | Safety      |
+| ---------------------- | -------------------------------------------------------------------------------------------- | ----------- |
+| `/commit`              | Write a Conventional Commit message from the current diff. Text only — you commit.           | read-only   |
+| `/commit-push-pr`      | Commit any changes, push a feature branch, and open or update a GitHub pull request.         | git         |
+| `/fix-merge-conflicts` | Resolve merge, rebase, or cherry-pick conflicts. Proposes each resolution before applying.   | scoped edit |
+| `/groom-github-pr`     | Rebase a PR onto its latest base and refresh its title and description. Squashes on request. | git         |
+| `/pr-description`      | Generate or refresh a PR title and description from the branch diff.                         | read-only   |
+| `/ship-it`             | Fast path for personal projects — commit and push straight to the current branch, no PR.     | git         |
+| `/write-changelog`     | Draft release notes or a CHANGELOG entry from commits since the last tag.                    | read-only   |
 
 ### Code quality
 
@@ -75,10 +74,9 @@ Type the command in your agent's chat, like `/commit`. Add arguments after it: `
 
 ### Refactoring
 
-| Command         | What it does                                                                 | Safety      |
-| --------------- | ---------------------------------------------------------------------------- | ----------- |
-| `/modernize-js` | Rewrite code with modern JavaScript APIs from Node.js LTS and Baseline 2024. | scoped edit |
-| `/typescript`   | Convert JavaScript to TypeScript with real types, matching your tsconfig.    | scoped edit |
+| Command       | What it does                                                              | Safety      |
+| ------------- | ------------------------------------------------------------------------- | ----------- |
+| `/typescript` | Convert JavaScript to TypeScript with real types, matching your tsconfig. | scoped edit |
 
 ### Project upkeep
 
@@ -86,14 +84,13 @@ Type the command in your agent's chat, like `/commit`. Add arguments after it: `
 | -------------- | ------------------------------------------------------------------------------------- | ---------- |
 | `/audit-deps`  | Run a security audit on your dependencies and triage findings by real exposure.       | read-only  |
 | `/dead-code`   | Find unused files, exports, and dependencies with Knip, then remove what you approve. | broad edit |
-| `/favicon`     | Generate a complete favicon set and web manifest from one source image.               | broad edit |
 | `/update-deps` | Update dependencies within current semver ranges using your package manager.          | broad edit |
 
 ## Safety tiers
 
 Every command declares a tier in its **Safety** section:
 
-- **read-only** — reads your code and prints text. Never edits files or runs git writes.
+- **read-only** — reads your code and prints text. Never edits files or runs git writes. The one exception: `/root-cause` may add temporary debug logging while it investigates, and removes it before it finishes.
 - **scoped edit** — edits only the selection or paths you name. Asks first if the scope is unclear or covers more than three files.
 - **broad edit** — states its plan and asks before overwriting files or editing more than three.
 - **git** — commits, pushes, or opens a PR. Running the command is your approval for what its description says; anything beyond that, like a force-push or a history rewrite, waits for your go-ahead.

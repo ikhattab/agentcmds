@@ -5,7 +5,7 @@ disable-model-invocation: true
 metadata:
   title: "Resolve Merge Conflict"
   category: git
-  safety: git
+  safety: scoped
 ---
 
 # Resolve Merge Conflict
