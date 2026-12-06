@@ -100,6 +100,10 @@ Every command declares a tier in its **Safety** section:
 
 Tiers are instructions the agent follows, not a sandbox. Keep your agent's own approvals for terminal commands and file edits turned on, and review diffs before you commit.
 
+## Security
+
+See [SECURITY.md](SECURITY.md) to report a command that can make an agent overstep its safety tier.
+
 ## Contributing
 
 New commands and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the structure every command follows and the safety rules it must declare.
