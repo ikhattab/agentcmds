@@ -10,7 +10,7 @@ metadata:
 
 # Write PR Description
 
-Generate a PR title and description from the full diff against the base branch. Lightweight alternative to `/groom-github-pr`: output only, no history rewrite. No PR yet? Use `/create-pr`.
+Generate a PR title and description from the full diff against the base branch. Lightweight alternative to `/groom-github-pr`: output only, no history rewrite. No PR yet? Use `/commit-push-pr`.
 
 ## Steps
 

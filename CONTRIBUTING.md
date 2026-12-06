@@ -32,11 +32,11 @@ metadata:
 # Human Readable Name
 
 One paragraph: what the command does and when to use it. Point to a sibling
-command when another one fits better (e.g. "Already committed? Use `/create-pr`.").
+command when another one fits better (e.g. "Only need the message? Use `/commit`.").
 
 ## Context
 
-(Git commands only.) Live state injected with !`git ...` lines.
+(Git commands only.) Live state injected with !`git ...` lines. Start the section with a line telling agents that don't run these (everything but Claude Code) to run the commands themselves.
 
 ## Steps
 
@@ -69,17 +69,17 @@ Every command should declare its tier in a **Safety** section (copy the appropri
 
 Also set the matching `metadata.safety` key (`read-only`, `scoped`, `broad`, or `git`) and a `metadata.category` (`git`, `quality`, `refactor`, or `upkeep`), and list the same tier in the README table.
 
-| Tier                  | When to use                               | Approval                                                         |
-| --------------------- | ----------------------------------------- | ---------------------------------------------------------------- |
-| **Read-only**         | Analysis, diagrams, commit message text   | Never edit files or run git write commands                       |
-| **Scoped edit**       | Lint fix, modernize, convert on selection | Edit selection/paths only; ask if scope is unclear or many files |
-| **Broad edit**        | Deslop, write tests, favicon              | Plan first; ask before overwriting or touching many files        |
-| **Git / destructive** | PR groom, merge conflicts                 | Plan → explicit approval → act; backup refs for history rewrite  |
+| Tier                  | When to use                                     | Approval                                                                                                            |
+| --------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Read-only**         | Analysis, diagrams, commit message text         | Never edit files or run git write commands (temporary debug logging removed before finishing is the only exception) |
+| **Scoped edit**       | Lint fix, merge conflicts, convert on selection | Edit selection/paths only; ask if scope is unclear or many files                                                    |
+| **Broad edit**        | Deslop, write tests, dead code                  | Plan first; ask before overwriting or touching many files                                                           |
+| **Git / destructive** | Commit and PR, PR groom                         | Plan → explicit approval → act; backup refs for history rewrite                                                     |
 
 ## Always require approval before
 
 - `git commit`, `git push`, force-push, rebase, squash, stash pop
-- Deleting files or overwriting binaries/assets (favicons, lockfiles when strategy is ambiguous)
+- Deleting files or overwriting binaries/assets (images, lockfiles when strategy is ambiguous)
 - Choosing between mutually exclusive behaviors (logic conflicts, API shape, feature vs refactor)
 - Repo-wide edits when scope was not explicit in the invocation
 

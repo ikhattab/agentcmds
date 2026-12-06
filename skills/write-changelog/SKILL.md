@@ -14,6 +14,8 @@ Draft user-facing release notes from the commits since the last release. Groups 
 
 ## Context
 
+If a line below still shows a raw `!` command instead of its output, run those commands yourself first.
+
 - Latest tag: !`git describe --tags --abbrev=0`
 - Current branch: !`git branch --show-current`
 
